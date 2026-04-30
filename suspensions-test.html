@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmaceutical Formulations — Suspensions Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6560;
+    --border: #e2ddd6;
+    --accent: #2d5a8e;
+    --accent-light: #e8f0fa;
+    --correct: #1a6b3c;
+    --correct-bg: #eaf7f0;
+    --wrong: #8e2d2d;
+    --wrong-bg: #faeaea;
+    --option-hover: #f0ece4;
+    --selected: #dce8f7;
+    --selected-border: #2d5a8e;
+    --pill: #2d5a8e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--accent);
+    color: white;
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+  .header-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.75rem;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .header p {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    margin-top: 0.5rem;
+  }
+  .header-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+  .header-meta span::before { margin-right: 5px; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: rgba(255,255,255,0.15);
+    height: 3px;
+    margin-top: 1.5rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  #progress-bar {
+    height: 100%;
+    background: white;
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .question-card:hover {
+    box-shadow: 0 4px 20px rgba(45,90,142,0.06);
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .q-num {
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-scenario {
+    background: #fffbf0;
+    border-left: 3px solid #d4a82a;
+    border-radius: 0 8px 8px 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #5a4a1a;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .q-scenario strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8a6a10; margin-bottom: 0.25rem; }
+  .q-text {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.25rem; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--card);
+    text-align: left;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .option:hover:not(.locked) {
+    background: var(--option-hover);
+    border-color: #c8c0b0;
+  }
+  .option.selected {
+    background: var(--selected);
+    border-color: var(--selected-border);
+  }
+  .option.locked { cursor: default; }
+  .option.correct-ans {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+  }
+  .option.wrong-ans {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+  }
+  .opt-letter {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--bg);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .option.selected .opt-letter { background: var(--accent); color: white; }
+  .option.correct-ans .opt-letter { background: var(--correct); color: white; }
+  .option.wrong-ans .opt-letter { background: var(--wrong); color: white; }
+
+  /* EXPLANATION */
+  .explanation {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    background: #f0f4fb;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #2a3d5a;
+  }
+  .explanation strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.35rem; }
+
+  /* SUBMIT BUTTON */
+  .submit-wrap {
+    text-align: center;
+    margin: 2.5rem 0;
+    position: sticky;
+    bottom: 1.5rem;
+  }
+  #submit-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 24px rgba(45,90,142,0.3);
+    transition: all 0.2s;
+  }
+  #submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(45,90,142,0.4); }
+  #submit-btn:active { transform: translateY(0); }
+  #submit-btn:disabled { background: #9ab0cc; box-shadow: none; transform: none; cursor: default; }
+  .unanswered-note {
+    font-size: 0.8rem;
+    color: var(--wrong);
+    margin-top: 0.5rem;
+    display: none;
+  }
+
+  /* RESULTS PANEL */
+  #results {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+  .score-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring .ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+  .score-ring .ring-fill { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+  .score-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-pct { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--accent); line-height: 1; }
+  .score-label { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+  .result-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .result-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+  .stat { text-align: center; }
+  .stat-n { font-size: 1.75rem; font-family: 'DM Serif Display', serif; }
+  .stat-n.correct { color: var(--correct); }
+  .stat-n.wrong { color: var(--wrong); }
+  .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  .retry-btn {
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    padding: 0.6rem 2rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .retry-btn:hover { background: var(--accent); color: white; }
+
+  /* ANSWERED INDICATOR */
+  .question-card.answered .q-num { background: #1a6b3c; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .question-card { padding: 1.25rem; }
+    .stats-row { gap: 1.25rem; }
+    #submit-btn { width: 100%; }
+  }
+
+  /* ANSWER RESULT ICON */
+  .result-icon {
+    font-size: 1rem;
+    margin-left: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Pharmaceutical Formulations</div>
+  <h1>Suspensions<br><em>Test Bank</em></h1>
+  <p>Answer all questions, then press Submit to see your results.</p>
+  <div class="header-meta">
+    <span>📋 29 Questions</span>
+    <span>📚 MCQ Format</span>
+    <span>✓ Answer Review Included</span>
+  </div>
+  <div class="progress-wrap">
+    <div id="progress-bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="score-ring">
+      <svg viewBox="0 0 120 120" width="120" height="120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52"
+          stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+      </svg>
+      <div class="score-center">
+        <div class="score-pct" id="score-pct">0%</div>
+        <div class="score-label">Score</div>
+      </div>
+    </div>
+    <div class="result-title" id="result-title">—</div>
+    <div class="result-sub" id="result-sub">—</div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n correct" id="n-correct">0</div><div class="stat-lbl">Correct</div></div>
+      <div class="stat"><div class="stat-n wrong" id="n-wrong">0</div><div class="stat-lbl">Incorrect</div></div>
+      <div class="stat"><div class="stat-n" id="n-total">29</div><div class="stat-lbl">Total</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryQuiz()">↺ Retry Quiz</button>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="quiz-form"></div>
+
+  <div class="submit-wrap">
+    <button id="submit-btn" onclick="submitQuiz()">Submit Answers</button>
+    <div class="unanswered-note" id="unanswered-note"></div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    scenario: null,
+    text: "A suspension is best described as a disperse system in which:",
+    options: [
+      "A solute is dissolved in a solvent forming a homogeneous mixture",
+      "A solid disperse phase is distributed in particulate form throughout a continuous liquid phase",
+      "Two immiscible liquids are mixed together with the help of an emulsifier",
+      "A gas is dispersed throughout a liquid medium"
+    ],
+    answer: 1,
+    explanation: "A suspension consists of at least two phases: the disperse phase (solid particles) and the continuous phase (liquid vehicle). The key distinction from a solution is that the drug is NOT dissolved — it remains as particles."
+  },
+  {
+    scenario: null,
+    text: "According to particle size classification, which of the following correctly distinguishes a coarse suspension from a colloidal suspension?",
+    options: [
+      "Coarse suspension: < 1 µm; Colloidal suspension: > 1 µm",
+      "Coarse suspension: > 1 µm; Colloidal suspension: < 1 µm",
+      "Coarse suspension: > 10 µm; Colloidal suspension: 1–10 µm",
+      "Both types have the same particle size range"
+    ],
+    answer: 1,
+    explanation: "Coarse suspensions contain particles with mean diameter > 1 µm, while colloidal suspensions have particles < 1 µm. This size difference significantly affects sedimentation rate and stability."
+  },
+  {
+    scenario: "A 3-year-old child is prescribed Amoxicillin 250mg three times daily for a bacterial ear infection. The prescribing physician asks the pharmacist why Amoxicillin is dispensed as a suspension rather than a tablet.",
+    text: "Which of the following is the MOST relevant reason for formulating Amoxicillin as a suspension for this patient?",
+    options: [
+      "Amoxicillin is insoluble in water and cannot be made into a solution",
+      "Tablets release the drug too slowly for bacterial infections",
+      "Young children cannot easily swallow solid dosage forms, necessitating a liquid formulation",
+      "Amoxicillin has a pleasant taste only when formulated as a suspension"
+    ],
+    answer: 2,
+    explanation: "The primary reason here is the patient's inability to swallow solid dosage forms — a major advantage of suspensions over tablets/capsules for pediatric populations. Amoxicillin is actually water-soluble; it's formulated as a dry powder (reconstituted) due to instability in liquid form, not insolubility."
+  },
+  {
+    scenario: null,
+    text: "All of the following are valid pharmaceutical reasons for formulating a drug as a suspension EXCEPT:",
+    options: [
+      "The drug has very low aqueous solubility",
+      "The drug has an unpleasant taste in its soluble form",
+      "The drug needs to be absorbed faster than any other dosage form",
+      "The drug is chemically unstable in aqueous solution"
+    ],
+    answer: 2,
+    explanation: "Suspensions are absorbed faster than solid dosage forms but SLOWER than solutions. If maximum speed of absorption is the goal, a solution would be preferred. The other options are all legitimate reasons for choosing a suspension formulation."
+  },
+  {
+    scenario: "A pharmacist is comparing two antibiotic formulations: Chloramphenicol (soluble salt) and Chloramphenicol palmitate (insoluble ester). A parent reports that their child refuses the first product because of its extremely bitter taste.",
+    text: "Why does chloramphenicol palmitate (suspension) have a significantly reduced taste compared to the soluble chloramphenicol?",
+    options: [
+      "The palmitate form has a naturally sweeter chemical structure",
+      "Taste perception requires the drug to be dissolved; since palmitate is insoluble, it cannot interact with taste receptors on the tongue",
+      "The suspension vehicle masks the taste through viscosity",
+      "Palmitate is absorbed directly in the mouth before reaching taste receptors"
+    ],
+    answer: 1,
+    explanation: "Taste perception requires drug molecules to dissolve and interact with taste receptor cells. Since chloramphenicol palmitate is insoluble, it cannot dissolve on the tongue and therefore produces no bitter taste — a clever pharmaceutical strategy for taste-masking."
+  },
+  {
+    scenario: null,
+    text: "Oxytetracycline hydrochloride (soluble) rapidly hydrolyzes in the presence of water, whereas oxytetracycline calcium salt (insoluble) remains stable. This is an example of using a suspension to:",
+    options: [
+      "Improve patient compliance in pediatric populations",
+      "Achieve faster onset of action compared to tablets",
+      "Prevent chemical degradation by keeping the drug in an insoluble, less reactive form",
+      "Reduce the volume of distribution of the drug"
+    ],
+    answer: 2,
+    explanation: "Chemical reactions (like hydrolysis) require the drug to be in solution. By formulating the drug as an insoluble form in a suspension, the drug is protected from water-induced degradation. This is a key stability strategy."
+  },
+  {
+    scenario: null,
+    text: "Intramuscular and subcutaneous suspensions (e.g., intermediate-acting insulin) provide prolonged drug effect because:",
+    options: [
+      "They bypass first-pass metabolism more effectively than oral suspensions",
+      "Solid particles dissolve slowly at the injection site, creating a drug depot with sustained release",
+      "The injection vehicle is highly viscous, preventing drug diffusion",
+      "IM/SC routes have reduced blood flow, slowing systemic circulation"
+    ],
+    answer: 1,
+    explanation: "After IM/SC injection, the insoluble drug particles form a depot at the injection site. The drug must dissolve before absorption, and this dissolution process is slow and sustained — creating a prolonged therapeutic effect. This is the basis of long-acting formulations like Benzathine Penicillin G."
+  },
+  {
+    scenario: null,
+    text: "Which of the following are properties of a GOOD pharmaceutical suspension? (Select the best comprehensive answer)",
+    options: [
+      "Rapid sedimentation with permanently compacted sediment that cannot be redispersed",
+      "Sediment that redisperses easily upon gentle shaking, with particles remaining suspended long enough for accurate dose measurement",
+      "The suspension must be pourable, with particles small and uniform enough to avoid gritty texture",
+      "Both B and C are correct properties of a good suspension"
+    ],
+    answer: 3,
+    explanation: "A good pharmaceutical suspension must: (1) redisperse easily — no hard cake, (2) remain dispersed long enough after shaking for accurate dosing, (3) be pourable, and (4) have small, uniform particles for smooth texture. Option A describes poor caking, which is undesirable."
+  },
+  {
+    scenario: "A pharmacy label reads \"Amoxicillin FOR Oral Suspension USP 250mg/5mL.\"",
+    text: "According to USP labeling conventions, all of the following statements about this product are TRUE EXCEPT:",
+    options: [
+      "The product is supplied as a dry powder that requires reconstitution",
+      "Water must be added before dispensing to the patient",
+      "This product is ready-to-use and does not require any preparation",
+      "The drug is formulated as a dry powder to preserve its chemical stability"
+    ],
+    answer: 2,
+    explanation: "\"FOR Oral Suspension\" = dry powder requiring reconstitution with purified water before use. \"Oral Suspension\" (without \"for\") = ready-to-use. This USP labeling distinction is clinically important to avoid dispensing errors."
+  },
+  {
+    scenario: "A pharmacist is preparing a suspension and identifies the active ingredient as Light Kaolin. She notes it mixes readily with water, stays dispersed long enough to measure a dose, and redisperses easily after settling.",
+    text: "Based on these characteristics, Light Kaolin is classified as:",
+    options: [
+      "An indiffusible solid, because it is insoluble in water",
+      "A diffusible (dispersible) solid, because it is light and easily wetted by water",
+      "A colloidal solid, because its particle size is less than 1 µm",
+      "A flocculated solid, because it forms loose aggregates in suspension"
+    ],
+    answer: 1,
+    explanation: "Diffusible (dispersible) solids are light, easily wetted by water, mix readily, stay dispersed long enough for dosing, and redisperse easily. Light Kaolin, Light Magnesium Carbonate, Bismuth Carbonate, and Magnesium Trisilicate are classic examples."
+  },
+  {
+    scenario: null,
+    text: "Which of the following drugs, when formulated as a suspension, is classified as an INDIFFUSIBLE solid for INTERNAL use?",
+    options: [
+      "Light Kaolin",
+      "Magnesium trisilicate",
+      "Bismuth carbonate",
+      "Phenobarbital"
+    ],
+    answer: 3,
+    explanation: "Phenobarbital is an indiffusible solid for internal use — not easily wetted by water, may form clumps or float, and doesn't stay distributed long enough for accurate dosing without formulation aids. Calamine and Zinc oxide are indiffusible for EXTERNAL use."
+  },
+  {
+    scenario: "During preparation of an aspirin suspension, the pharmacist notices that particles of aspirin are floating on the surface of the water rather than dispersing throughout it.",
+    text: "The most likely reason for this floating phenomenon is:",
+    options: [
+      "Aspirin has a lower density than water",
+      "High interfacial tension between aspirin and water causes air to become trapped in the particles, making them float",
+      "Aspirin particles are too large to remain suspended",
+      "The vehicle is too viscous to allow particles to sink"
+    ],
+    answer: 1,
+    explanation: "Indiffusible solids have high interfacial tension with water. This causes air to become trapped within the poorly-wetted particles, making them buoyant and causing them to float. The solution is to use a wetting agent to reduce this interfacial tension and displace trapped air."
+  },
+  {
+    scenario: null,
+    text: "According to Stokes' equation (v = 2r²(σ−ρ)g / 9η), which formulation strategy would be MOST effective at reducing the sedimentation rate of a suspension?",
+    options: [
+      "Increasing the density difference between the particle and the vehicle",
+      "Reducing the particle radius by micronization and increasing the vehicle viscosity",
+      "Increasing the particle size to improve pourability",
+      "Decreasing the vehicle viscosity to improve the suspending ability"
+    ],
+    answer: 1,
+    explanation: "From Stokes' equation, sedimentation velocity (v) is proportional to r² and (σ−ρ), and inversely proportional to η. Reducing r (micronization) has a squared effect — very powerful. Increasing η (viscosity with suspending agents) also directly reduces v. Both together = maximum effect."
+  },
+  {
+    scenario: null,
+    text: "In Stokes' equation, if the particle radius is doubled, how does the sedimentation velocity change?",
+    options: [
+      "It doubles",
+      "It quadruples (increases 4-fold)",
+      "It is halved",
+      "It remains unchanged"
+    ],
+    answer: 1,
+    explanation: "Since v ∝ r², doubling the radius means v increases by 2² = 4 times. This is why reducing particle size through grinding/micronization is such a powerful tool — even a modest reduction in particle size leads to a much larger reduction in sedimentation rate."
+  },
+  {
+    scenario: "A newly prepared suspension of Drug X is observed over 48 hours. The pharmacist notes that the particles settle very slowly and the supernatant remains turbid (cloudy). However, after 3 days, the settled sediment forms a dense, hard cake that cannot be redispersed by vigorous shaking.",
+    text: "This suspension is best described as:",
+    options: [
+      "A flocculated suspension with ideal properties",
+      "A deflocculated suspension — slow settling but with problematic caking",
+      "A colloidal suspension with optimal stability",
+      "A suspension with adequate reconstitution properties"
+    ],
+    answer: 1,
+    explanation: "Deflocculated suspensions have particles with strong repulsive forces that keep them separate — hence slow settling and turbid supernatant. But they eventually pack tightly together forming a hard, dense cake that is very difficult to redisperse. This is a serious pharmaceutical problem for dose accuracy."
+  },
+  {
+    scenario: null,
+    text: "Compared to a deflocculated suspension, a flocculated suspension has which of the following characteristics?",
+    options: [
+      "Slower sedimentation rate and hard cake upon settling",
+      "Faster sedimentation rate but loose, easily redispersible sediment",
+      "Slower sedimentation rate and loose sediment",
+      "No visible sedimentation due to the flocculated structure"
+    ],
+    answer: 1,
+    explanation: "Flocculated particles aggregate into larger clusters (flocs) → settle faster (larger effective particle size in Stokes' equation) BUT the resulting sediment is loose and easily redispersible because the floc structure prevents tight packing. The trade-off: faster settling vs. easy redispersion."
+  },
+  {
+    scenario: null,
+    text: "All of the following statements about flocculated suspensions are TRUE EXCEPT:",
+    options: [
+      "Individual particles aggregate into loose clumps called floccules",
+      "The sediment formed is easily redispersible upon gentle shaking",
+      "Sedimentation occurs more rapidly than in deflocculated suspensions",
+      "Excess flocculation always improves pourability by reducing viscosity"
+    ],
+    answer: 3,
+    explanation: "Excess flocculation is actually problematic — it can significantly affect the rheological (flow) properties of the suspension, potentially preventing pourability. Controlled flocculation is desirable; excessive flocculation is not. The other statements are accurate characteristics of flocculated suspensions."
+  },
+  {
+    scenario: null,
+    text: "A pharmacist wants to achieve optimum suspension stability. According to the lecture, which approach results in the best product?",
+    options: [
+      "Using only a structured vehicle (viscosity-increasing agent) to keep deflocculated particles suspended",
+      "Using only controlled flocculation with electrolytes to prevent caking",
+      "Combining a structured vehicle with controlled flocculation",
+      "Avoiding any additives and relying on particle size reduction alone"
+    ],
+    answer: 2,
+    explanation: "The ideal approach combines both strategies: (1) structured vehicle (e.g., suspending agent) to slow sedimentation of deflocculated particles, and (2) controlled flocculation to prevent hard cake formation. This combination achieves the best stability profile."
+  },
+  {
+    scenario: "A pharmacist is formulating a suspension of Zinc Oxide (an indiffusible solid for external use). She adds a wetting agent (Sodium Lauryl Sulphate) to help disperse the particles. Her colleague warns that using too much wetting agent could create additional problems.",
+    text: "Which of the following is the most accurate concern about excessive use of wetting agents?",
+    options: [
+      "Too much wetting agent will cause the particles to dissolve, destroying the suspension",
+      "Excessive wetting agents may cause foaming, undesirable taste/odor, and promote deflocculation leading to potential caking",
+      "High concentrations of wetting agents will dramatically increase viscosity, preventing pouring",
+      "Wetting agents in high amounts will cause crystal growth of the drug particles"
+    ],
+    answer: 1,
+    explanation: "Wetting agents should be used at the minimum effective amount. Excess amounts cause: foaming, unpleasant taste or odor, and importantly — they decrease interparticulate forces, promoting deflocculation. Deflocculated systems risk caking upon sedimentation. This is why balance is critical."
+  },
+  {
+    scenario: null,
+    text: "Hydrophilic colloids such as Acacia and Tragacanth can function as wetting agents. However, a critical concern when using them for this purpose is:",
+    options: [
+      "They are too expensive for routine pharmaceutical use",
+      "They are incompatible with most drug substances",
+      "They can promote deflocculation, increasing the risk of caking",
+      "They significantly reduce the viscosity of the suspension vehicle"
+    ],
+    answer: 2,
+    explanation: "While acacia and tragacanth can wet solid particles, they simultaneously decrease interparticulate forces (acting as deflocculating agents). This promotes deflocculation, which — despite slow settling — leads to hard, non-redispersible cake. This is the key caution when using these agents as wetting agents."
+  },
+  {
+    scenario: null,
+    text: "Which category of suspending agents is derived from the naturally occurring polysaccharide cellulose and includes Methylcellulose and Sodium Carboxymethylcellulose?",
+    options: [
+      "Natural polysaccharides",
+      "Semi-synthetic polysaccharides",
+      "Clays",
+      "Synthetic thickeners"
+    ],
+    answer: 1,
+    explanation: "Semi-synthetic polysaccharides are chemically modified cellulose derivatives. They were developed to address the main problems of natural polysaccharides (batch variability and microbial contamination). Examples: Methylcellulose (Cologel®), Hydroxyethylcellulose (Natrosol®), Sodium CMC (Carmellose sodium®), MCC (Avicel®)."
+  },
+  {
+    scenario: null,
+    text: "Regarding Natural Polysaccharides as suspending agents, all of the following are TRUE EXCEPT:",
+    options: [
+      "They include Tragacanth, Acacia, Starch, Agar, and Sodium Alginate",
+      "A major problem is natural variability between batches",
+      "They are suitable for both internal and external preparations",
+      "They may be a source of microbial contamination"
+    ],
+    answer: 2,
+    explanation: "Natural polysaccharides should NOT be used externally — they leave a sticky, uncomfortable feel on the skin. They are used for internal (oral) preparations only. The other statements are all correct: they include the listed agents, suffer from batch variability, and may be contaminated with microorganisms."
+  },
+  {
+    scenario: null,
+    text: "Carbopol® (Carbomer) belongs to which category of suspending agents, and why was this category introduced?",
+    options: [
+      "Clays — introduced because natural silicates were too expensive",
+      "Natural polysaccharides — introduced as a cheaper alternative to cellulose derivatives",
+      "Synthetic thickeners — introduced to overcome the variable quality of natural products",
+      "Semi-synthetic polysaccharides — introduced by chemically modifying Carbomer"
+    ],
+    answer: 2,
+    explanation: "Synthetic thickeners like Carbomer (Carbopol®), Colloidal Silicon Dioxide (Aerosil®), and Polyvinyl Alcohol (PVA) were developed specifically to overcome the inherent problems of natural suspending agents: batch-to-batch variability in viscosity and microbial contamination risk."
+  },
+  {
+    scenario: "During the preservation of a kaolin-based oral suspension, the pharmacist adds benzalkonium chloride as a preservative. He later finds that the antimicrobial efficacy of the preservative is significantly reduced compared to what was expected.",
+    text: "What is the most likely explanation for the reduced preservative efficacy?",
+    options: [
+      "Benzalkonium chloride degrades rapidly in aqueous solutions",
+      "The preservative is adsorbed onto the solid drug particles or interacts with the suspending agent, reducing its free concentration",
+      "Kaolin chemically reacts with and destroys the preservative",
+      "The suspension's pH is too low for benzalkonium chloride to function"
+    ],
+    answer: 1,
+    explanation: "A unique challenge in suspension preservation is that preservatives can be adsorbed onto solid particles or interact with suspending agents — reducing the free (active) concentration of the preservative. This means higher amounts may be needed, or alternative preservatives considered. This is specific to suspensions and doesn't occur in simple solutions."
+  },
+  {
+    scenario: null,
+    text: "When preparing a suspension extemporaneously, what is the purpose of forming an initial \"paste\" with a small amount of vehicle before diluting to final volume?",
+    options: [
+      "To dissolve the drug particles completely in the vehicle",
+      "To ensure sterility of the final product",
+      "To achieve thorough wetting and uniform dispersion of particles before dilution, reducing air entrapment and clumping",
+      "To increase the sedimentation rate for better dose uniformity"
+    ],
+    answer: 2,
+    explanation: "Forming a paste with a small amount of vehicle ensures thorough wetting of all solid particles and creates a uniform, homogeneous dispersion before the bulk vehicle is added. Directly adding particles to a large volume of liquid often results in clumping, floating, and non-uniform dispersion — especially with indiffusible solids."
+  },
+  {
+    scenario: "A hospital pharmacist receives a prescription for a special pediatric formulation. She crushes a Captopril tablet and prepares a suspension by adding a suspending agent and purified water. The final volume is 150mL.",
+    text: "What is the MAXIMUM appropriate expiry date that should be assigned to this preparation?",
+    options: [
+      "6 months, as this is standard for hospital-prepared formulations",
+      "3 months, because the drug is protected in suspension",
+      "2 weeks at most, because the stability of this extemporaneous formulation is uncertain",
+      "1 year, since the drug was originally a licensed tablet formulation"
+    ],
+    answer: 2,
+    explanation: "Suspensions prepared from solid dosage forms (tablets/capsules) should receive a short expiry — no more than 2 weeks (often 7 days) — because the stability of the drug in this new formulation is unknown. The original tablet's stability data does not apply to the extemporaneous suspension."
+  },
+  {
+    scenario: null,
+    text: "Suspensions intended for internal use should be packaged in amber bottles that are:",
+    options: [
+      "Ribbed, to make them easier to grip",
+      "Plain (smooth), to distinguish them from external preparations",
+      "Clear glass, to allow visual inspection of the suspension",
+      "Blue-tinted, as a standard for oral liquid medicines"
+    ],
+    answer: 1,
+    explanation: "Amber bottles protect from light degradation. The distinction is: PLAIN amber = internal use; RIBBED amber = external use. This tactile and visual differentiation prevents accidental internal consumption of external preparations. A 5mL medicine spoon or oral syringe should accompany oral suspensions."
+  },
+  {
+    scenario: "Review the Calamine Lotion BP formulation: Calamine 15g, Zinc oxide 5g, Bentonite 3g, Sodium citrate 500mg, Liquified phenol 0.5mL, Glycerol 5mL, Water to 100mL.",
+    text: "What is the PRIMARY pharmaceutical role of Bentonite in this formulation?",
+    options: [
+      "It acts as a preservative to prevent microbial growth",
+      "It functions as a clay-based suspending agent, increasing viscosity to slow sedimentation of calamine and zinc oxide particles",
+      "It serves as a wetting agent to disperse the indiffusible calamine particles",
+      "It acts as a flocculating agent to create loose, easily redispersible sediment"
+    ],
+    answer: 1,
+    explanation: "Bentonite is a clay (hydrated aluminium silicate) classified as a suspending agent. In Calamine Lotion, it increases the vehicle's viscosity, slowing the sedimentation of the insoluble calamine and zinc oxide particles. Note: Sodium citrate in this formulation acts as the flocculating agent, and phenol as preservative."
+  },
+  {
+    scenario: "Review the Kaolin and Morphine Mixture BP: Light Kaolin 20g/10mL, Sodium Bicarbonate 500mg/10mL, Chloroform and Morphine Tincture 0.4mL/10mL, Water to 10mL.",
+    text: "During preparation of 150mL of this mixture, at which step should the Chloroform and Morphine Tincture be added?",
+    options: [
+      "First, before adding any other ingredients, to ensure uniform distribution",
+      "Mixed with the Light Kaolin at the beginning to improve wetting",
+      "Near the end of preparation, after the paste has been formed and diluted, as it is a concentrated volatile/flavoring component",
+      "It should be dissolved in hot water separately before incorporation"
+    ],
+    answer: 2,
+    explanation: "Concentrated tinctures, volatile components, colorings, and flavoring agents (including Chloroform and Morphine Tincture, Chloroform Spirit, Liquid Liquorice Extract) should always be added near the END of the preparation process — after the main paste has been formed and diluted — to prevent loss of volatile components and ensure accurate final volume and concentration."
+  }
+];
+
+const letters = ['A','B','C','D'];
+let userAnswers = new Array(questions.length).fill(null);
+let submitted = false;
+
+function buildQuiz() {
+  const form = document.getElementById('quiz-form');
+  form.innerHTML = '';
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `card-${i}`;
+
+    let html = `<div class="q-header">
+      <div class="q-num" id="qnum-${i}">${i+1}</div>
+      <div style="flex:1">`;
+
+    if (q.scenario) {
+      html += `<div class="q-scenario"><strong>Clinical Scenario</strong>${q.scenario}</div>`;
+    }
+    html += `<div class="q-text">${q.text}</div>`;
+    html += `</div></div>`;
+
+    html += `<div class="options">`;
+    q.options.forEach((opt, j) => {
+      html += `<button class="option" id="opt-${i}-${j}" onclick="selectOption(${i},${j})">
+        <span class="opt-letter">${letters[j]}</span>
+        <span>${opt}</span>
+      </button>`;
+    });
+    html += `</div>`;
+
+    html += `<div class="explanation" id="exp-${i}">
+      <strong>Explanation</strong>${q.explanation}
+    </div>`;
+
+    card.innerHTML = html;
+    form.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, optIdx) {
+  if (submitted) return;
+  userAnswers[qIdx] = optIdx;
+
+  for (let j = 0; j < 4; j++) {
+    const btn = document.getElementById(`opt-${qIdx}-${j}`);
+    if (btn) { btn.classList.remove('selected'); }
+  }
+  const selected = document.getElementById(`opt-${qIdx}-${optIdx}`);
+  if (selected) selected.classList.add('selected');
+
+  document.getElementById(`card-${qIdx}`).classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  const pct = (answered / questions.length) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+function submitQuiz() {
+  const unanswered = userAnswers.filter(a => a === null).length;
+  const note = document.getElementById('unanswered-note');
+  if (unanswered > 0) {
+    note.textContent = `Please answer all questions (${unanswered} remaining).`;
+    note.style.display = 'block';
+    const firstUnanswered = userAnswers.indexOf(null);
+    document.getElementById(`card-${firstUnanswered}`).scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  note.style.display = 'none';
+  submitted = true;
+
+  let correct = 0;
+  questions.forEach((q, i) => {
+    const userAns = userAnswers[i];
+    const isCorrect = userAns === q.answer;
+    if (isCorrect) correct++;
+
+    for (let j = 0; j < q.options.length; j++) {
+      const btn = document.getElementById(`opt-${i}-${j}`);
+      btn.classList.add('locked');
+      btn.classList.remove('selected');
+      if (j === q.answer) {
+        btn.classList.add('correct-ans');
+      } else if (j === userAns && !isCorrect) {
+        btn.classList.add('wrong-ans');
+      }
+    }
+    document.getElementById(`exp-${i}`).style.display = 'block';
+  });
+
+  const pct = Math.round((correct / questions.length) * 100);
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('n-correct').textContent = correct;
+  document.getElementById('n-wrong').textContent = questions.length - correct;
+
+  const circumference = 326.7;
+  const offset = circumference - (pct / 100) * circumference;
+  const ring = document.getElementById('ring-fill');
+  ring.style.stroke = pct >= 70 ? '#1a6b3c' : pct >= 50 ? '#d4a82a' : '#8e2d2d';
+  setTimeout(() => { ring.style.strokeDashoffset = offset; }, 100);
+
+  let title, sub;
+  if (pct >= 90) { title = "Excellent Work!"; sub = "Outstanding performance on Suspensions."; }
+  else if (pct >= 75) { title = "Great Job!"; sub = "Solid understanding of the material."; }
+  else if (pct >= 60) { title = "Good Effort"; sub = "Review the highlighted questions to strengthen your knowledge."; }
+  else { title = "Keep Studying"; sub = "Go over the explanations and revisit your lecture notes."; }
+
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-sub').textContent = sub;
+
+  const resultsEl = document.getElementById('results');
+  resultsEl.style.display = 'block';
+  resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('progress-bar').style.width = '100%';
+}
+
+function retryQuiz() {
+  userAnswers = new Array(questions.length).fill(null);
+  submitted = false;
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('ring-fill').style.strokeDashoffset = '326.7';
+  buildQuiz();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
